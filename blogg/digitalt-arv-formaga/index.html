@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Från digitalt arv till långsiktig digital förmåga – vad gör vi på måndag? – Per Persson, Ph.D.</title>
+  <meta name="description" content="Sammanfattning av webbinarieserien Från digitalt arv till långsiktig digital förmåga: hur vi förstår digital infrastruktur, varför socio-teknisk skuld återskapar våra problem, principer som faktiskt styr – och vad vi konkret kan göra på måndag.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180x180.png">
+  <link rel="shortcut icon" href="../../favicon.ico">
+
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Från digitalt arv till långsiktig digital förmåga – vad gör vi på måndag?">
+  <meta property="og:description" content="Sammanfattning av webbinarieserien Från digitalt arv till långsiktig digital förmåga: hur vi förstår digital infrastruktur, varför socio-teknisk skuld återskapar våra problem, principer som faktiskt styr – och vad vi konkret kan göra på måndag.">
+  <meta property="og:image" content="https://phd-persson.se/images/digitalt-arv-formaga-og.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://phd-persson.se/blogg/digitalt-arv-formaga/">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Per Persson">
+  <meta property="article:section" content="Digital transformation">
+  <style>
+    :root {
+      /* Färger – WCAG 2.1 AA */
+      --color-bg: #ffffff;
+      --color-surface: #f6f7f9;
+      --color-text: #1a1d22;
+      --color-text-muted: #4a525c;
+      --color-primary: #1f4f8b;
+      --color-primary-hover: #163a66;
+      --color-border: #d8dde3;
+      --color-focus: #ffbf47;
+
+      /* Typografi */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-size-base: 1rem;
+      --line-height-base: 1.6;
+
+      /* Avstånd */
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Layout */
+      --content-max-width: 72rem;
+      --article-max-width: 44rem;
+      --radius: 0.5rem;
+      --touch-target: 2.75rem; /* 44px */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+
+    a { color: var(--color-primary); text-decoration: underline; }
+    a:hover { color: var(--color-primary-hover); }
+    a:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* Sidhuvud */
+    .site-header {
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg);
+    }
+    .site-header .container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-md);
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .site-title a { color: var(--color-text); text-decoration: none; }
+
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--color-text);
+      text-decoration: none;
+      border-radius: var(--radius);
+    }
+    .site-nav a:hover { background: var(--color-surface); }
+    .site-nav a[aria-current="page"] {
+      background: var(--color-surface);
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .site-header .container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .site-title { font-size: 1.5rem; }
+    }
+
+    /* Artikel-hjälte */
+    .article-hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      background: var(--color-surface);
+    }
+    .article-hero .container {
+      max-width: var(--article-max-width);
+    }
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+      margin: 0 0 var(--space-md);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    .article-category {
+      display: inline-block;
+      padding: 0.125rem var(--space-sm);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .article-hero h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    @media (min-width: 640px) {
+      .article-hero h1 { font-size: 2.5rem; }
+    }
+    @media (min-width: 1024px) {
+      .article-hero h1 { font-size: 2.75rem; }
+    }
+
+    /* Artikel-innehåll */
+    .article-body {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+    .article-body .container {
+      max-width: var(--article-max-width);
+    }
+    .article-body h2 {
+      margin: var(--space-xl) 0 var(--space-md);
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+    .article-body h2:first-child {
+      margin-top: 0;
+    }
+    .article-body h3 {
+      margin: var(--space-lg) 0 var(--space-sm);
+      font-size: 1.1875rem;
+      line-height: 1.3;
+    }
+    .article-body blockquote {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-surface);
+      border-left: 3px solid var(--color-primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: italic;
+      color: var(--color-text-muted);
+    }
+    .article-body blockquote p {
+      margin: 0;
+    }
+    .article-body p {
+      margin: 0 0 var(--space-md);
+    }
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+    .article-lead {
+      font-size: 1.125rem;
+      color: var(--color-text-muted);
+    }
+    .article-body sup {
+      line-height: 0;
+    }
+    .article-body sup a {
+      text-decoration: none;
+    }
+    .article-body ul {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+    }
+    .article-body li {
+      margin-bottom: var(--space-xs);
+    }
+    .article-body li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Illustration */
+    .article-figure {
+      margin: 0 0 var(--space-md);
+    }
+    .article-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .article-figure figcaption {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    @media (min-width: 640px) {
+      .article-figure-right {
+        float: right;
+        width: 18rem;
+        max-width: 50%;
+        margin: 0 0 var(--space-md) var(--space-lg);
+      }
+    }
+
+    /* Referenser */
+    .references {
+      list-style: none;
+      margin: 0 0 var(--space-md);
+      padding: 0;
+      font-size: 0.9375rem;
+    }
+    .references li {
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-lg);
+      text-indent: calc(-1 * var(--space-lg));
+    }
+    .references li:last-child {
+      margin-bottom: 0;
+    }
+    .references li:target {
+      background: var(--color-surface);
+    }
+    .references a {
+      word-break: break-word;
+    }
+
+    /* Tillbaka-länk */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      margin-top: var(--space-xl);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--color-primary);
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg);
+      font-weight: 600;
+    }
+    .back-link:hover {
+      border-color: var(--color-primary);
+      background: var(--color-surface);
+    }
+
+    /* Sidfot */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+    .social-links {
+      list-style: none;
+      margin: 0 0 var(--space-md);
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--color-primary);
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg);
+    }
+    .social-links a:hover {
+      border-color: var(--color-primary);
+      background: var(--color-surface);
+    }
+    .article-body blockquote p + p {
+      margin-top: var(--space-xs);
+    }
+    .article-body ol {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+    }
+
+    /* Tabeller */
+    .table-wrap {
+      margin: 0 0 var(--space-md);
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+    }
+    .table-wrap:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+    .table-wrap table {
+      width: 100%;
+      min-width: 28rem;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .table-narrow table {
+      min-width: 0;
+    }
+    .table-wrap th,
+    .table-wrap td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .table-wrap .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .table-wrap thead th {
+      background: var(--color-surface);
+      font-weight: 700;
+    }
+    .table-wrap tbody th {
+      font-weight: 600;
+    }
+    .table-wrap tbody tr:last-child th,
+    .table-wrap tbody tr:last-child td {
+      border-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till huvudinnehåll</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="site-title"><a href="../../" aria-label="Per Persson, Ph.D. – startsida">Per Persson, Ph.D.</a></p>
+      <nav class="site-nav" aria-label="Huvudnavigation">
+        <ul>
+          <li><a href="../../">Hem</a></li>
+          <li><a href="../../publikationer/">Publikationer</a></li>
+          <li><a href="../../blogg/" aria-current="page">Blogg</a></li>
+          <li><a href="../../tjanster/">Tjänster</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="container">
+          <p class="article-meta">
+            <span class="article-category">Digital transformation</span>
+            <span><time datetime="2026-12-11">11 december 2026</time></span>
+          </p>
+          <h1>Från digitalt arv till långsiktig digital förmåga – vad gör vi på måndag?</h1>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container">
+          <p class="article-lead">
+            <em>Under hösten har jag på uppdrag av Adda, inom ramen för Kompetensforum för välfärdens digitalisering, genomfört en serie om fyra webbinarier under rubriken Från digitalt arv till långsiktig digital förmåga. Med utgångspunkt i min forskning och mina praktiska erfarenheter av kommunal digital transformation har vi tillsammans utforskat vad som hindrar oss, hur vi behöver tänka annorlunda och framför allt vad vi konkret kan göra åt det.</em>
+          </p>
+          <figure class="article-figure">
+            <img src="../../images/digitalt-arv-formaga-svartvit.jpg" alt="Svartvit illustration av en stig med fyra numrerade steg genom ett höstlandskap. Vid steg 1 ett trassel av kablar, gamla datorer, serverskåp, hänglås och avtal framför stuprör märkta med verksamhetsikoner, medan tre personer betraktar ett kommunhus med klocktorn. Vid steg 2 ett timglas och spindelnät över gamla servrar. Vid steg 3 en kompass, en karta, byggklossar med symboler för kod, integration och inställningar samt en tavla med en arkitekturskiss. I bakgrunden möts stigar från flera kommunhus på kullarna. Vid steg 4 sitter en grupp vid ett bord med kaffekoppar och en bärbar dator medan en person pekar på en checklista med två avbockade punkter. Till höger en genomskinlig kupol över en skiktad plattform med ikoner för data, kod, användare, säkerhet och samverkan." width="1400" height="788">
+          </figure>
+          <p>
+            Minst lika intressant som innehållet i presentationerna har varit deltagarnas reflektioner, diskussioner och svar på de frågor vi diskuterat under hösten. De vittnar om en stor igenkänning, en frustration över att vi fortfarande brottas med samma problem som vi alltid gjort, och en vilja att faktiskt åstadkomma förändring. Det leder till en fråga som vi alla bör ställa oss – om vi sedan länge redan känner till så många av dessa problem, varför har vi då så svårt att göra något åt dem?!
+          </p>
+
+          <h2>En resa i fyra steg</h2>
+          <p>
+            Webbinarierna har haft en medveten progression, från att förstå den digitala infrastrukturen och våra utmaningar till att identifiera konkreta åtgärder.
+          </p>
+          <div class="table-wrap" role="region" aria-label="Tabell: Webbinarieseriens fyra tillfällen" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Tillfälle</th><th scope="col">Tema</th><th scope="col">Central fråga</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">15 september</th><td>Digital infrastruktur som strategisk resurs</td><td>Vad möjliggör framtida förändring?</td></tr>
+                <tr><th scope="row">13 oktober</th><td>Digitalt arv och teknikskuld</td><td>Vad är det som egentligen hindrar oss?</td></tr>
+                <tr><th scope="row">10 november</th><td>Att styra mot långsiktig förmåga</td><td>Hur förändrar vi riktningen?</td></tr>
+                <tr><th scope="row">8 december</th><td>Från insikt till handling</td><td>Vad gör jag på måndag?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Tanken har inte varit att presentera en universallösning på alla Sveriges kommuners digitaliseringsutmaningar. Snarare har ambitionen varit att skapa en förståelse för hur problemen hänger ihop och hur vi genom en mängd medvetna beslut över tid kan förändra våra förutsättningar.
+          </p>
+
+          <h2>1. Digital infrastruktur – förvaltar vi system eller bygger vi förmåga?</h2>
+          <p>
+            Vid det första tillfället ägnade vi oss åt en till synes enkel fråga: vad är egentligen digital infrastruktur?
+          </p>
+          <p>
+            Det är lätt att tänka på servrar, nätverk, molntjänster, verksamhetssystem och integrationer, men med utgångspunkt i bland annat Hanseth och Lyytinen (2010) samt Star och Ruhleder (1996) behöver vi förstå digital infrastruktur som något betydligt större – att det är en sammanvävning av tekniska, organisatoriska och institutionella resurser som annan verksamhet och förändring är beroende av. Teknik, data, standarder, kompetens, arbetssätt, finansiering och ansvar bildar sålunda tillsammans den infrastruktur som både möjliggör och begränsar vår framtida handlingsförmåga.
+          </p>
+          <p>
+            Här återkommer jag till den <a href="../20-80/">20/80-tumregel</a> som jag tidigare skrivit om, att tekniken bara är en mindre del av utmaningen, och att den betydligt större delen handlar om människor, organisation, styrning och arbetssätt.
+          </p>
+
+          <h3>Hur strategiskt behandlar vi vår digitala infrastruktur?</h3>
+          <p>
+            En av frågorna till deltagarna handlade om hur strategiskt den digitala infrastrukturen behandlas i deras respektive organisationer. Skalan gick från 1, en ren driftsfråga, till 5, en stående punkt på ledningsgruppens agenda.
+          </p>
+          <p>
+            <strong>Genomsnittet bland de 41 svarande var 2,0 av 5.</strong>
+          </p>
+          <p>
+            När vi frågade vem som äger infrastrukturfrågan fördelade sig svaren enligt följande:
+          </p>
+          <div class="table-wrap table-narrow" role="region" aria-label="Tabell: Vem äger infrastrukturfrågan?" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Ansvarig</th><th scope="col" class="num">Antal svar</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">IT-avdelningen</th><td class="num">19</td></tr>
+                <tr><th scope="row">Digitaliseringschef</th><td class="num">11</td></tr>
+                <tr><th scope="row">Kommun- eller regionledning</th><td class="num">3</td></tr>
+                <tr><th scope="row">Förvaltningsledning</th><td class="num">2</td></tr>
+                <tr><th scope="row">Ingen</th><td class="num">3</td></tr>
+                <tr><th scope="row">Vet ej</th><td class="num">4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Av 42 svar pekade alltså 30 ut IT-avdelningen eller digitaliseringschefen, medan endast tre pekade ut kommun- eller regionledningen.
+          </p>
+          <p>
+            När deltagarna fick ange det största hindret för att behandla infrastrukturen strategiskt hamnade otydligt mandat högst, följt av kultur och kompetens. Leverantörsberoenden och kortsiktig finansiering fanns också med, men var inte de mest frekventa svaren. Jag tycker att detta är särskilt intressant – vi pratar ofta om behovet av att modernisera den digitala infrastrukturen som om det i huvudsak vore ett tekniskt problem, samtidigt som de personer som arbetar med frågorna pekar på organisatoriska förutsättningar som de stora hindren. Vi kan knappast förvänta oss att en IT-avdelning på egen hand ska kunna förändra de strukturer, finansieringsmodeller och ansvarsförhållanden som kommunens digitala infrastruktur är ett resultat av.
+          </p>
+
+          <h3>Vi sitter alla i samma båt</h3>
+          <p>
+            I utcheckningen från det första tillfället återkom ett budskap i många olika formuleringar:
+          </p>
+          <blockquote>
+            <p>Vi sitter alla i samma båt.</p>
+          </blockquote>
+          <p>
+            Andra reflektioner var:
+          </p>
+          <blockquote>
+            <p>Vi är många som är bra på systemleveranser, men hur lyfter vi blicken?!</p>
+            <p>Det är sjukt att vi fortfarande står och stampar efter över 10 år.</p>
+            <p>Vi behöver prata mer digital infrastruktur, inte bara digitalisering!</p>
+            <p>Vi BORDE jobba mer tillsammans.</p>
+          </blockquote>
+          <p>
+            Igenkänningen mellan deltagarna är i sig en viktig observation. Om problemen är så pass likartade i olika kommuner, varför försöker vi då fortfarande lösa så många av dem var för sig? Det kommunala självstyret innebär inte att varje kommun måste bygga upp sin egen digitala infrastruktur. Gemensam infrastruktur kan tvärtom vara en förutsättning för att en kommun ska ha faktisk rådighet över sin egen specifika verksamhetsutveckling.
+          </p>
+
+          <h2>2. Socio-teknisk skuld – varför återskapar vi våra problem?</h2>
+          <p>
+            Vid det andra tillfället fördjupade vi oss i det som varit centralt i min egen forskning, nämligen <a href="../../tjanster/socio-teknisk-skuld/">socio-teknisk skuld</a>. Socio-teknisk skuld uppstår när tidigare sociala och/eller tekniska beslut leder till ineffektivitet eller ökade risker i att utforma, bygga, förvalta, styra eller använda digitala lösningar, vilket i sin tur hämmar organisationens förmåga att skapa värde och nå sina mål. Den tekniska skulden kan finnas i kod, arkitektur, data, säkerhet och integrationer, och den sociala skulden finns i bland annat styrning, kompetens, kultur, roller och ansvar.
+          </p>
+          <p>
+            Det riktigt problematiska är hur dessa båda typer av skuld samverkar. Social skuld skapar och vidmakthåller teknisk skuld, samtidigt som den tekniska skulden kan ge upphov till ytterligare social skuld.
+          </p>
+
+          <h3>Tre problemområden som förstärker varandra</h3>
+          <p>
+            Under webbinariet diskuterade vi tre övergripande problemområden från min forskning:
+          </p>
+          <ul>
+            <li><strong>Styrning i silos.</strong> Våra verksamheter har egna ansvarsområden, budgetar och mål. Det ger upphov till separata digitala behov och lösningar, trots att invånarnas behov ofta sträcker sig över flera verksamhetsområden.</li>
+            <li><strong>Organisationen återskapar det gamla.</strong> Vi lägger nya digitala lager ovanpå gamla processer. Vi bygger e-tjänster, inför robotar och nu även AI, men omprövar inte nödvändigtvis de grundläggande arbetssätten.</li>
+            <li><strong>Leverantörsberoenden som låser fast.</strong> Verksamhetslogik, information, integrationer och kompetens blir över tid så tätt knutna till specifika lösningar och leverantörer att förändring blir allt dyrare och svårare.</li>
+          </ul>
+          <p>
+            I webbinariet illustrerade vi hur dessa problem kan bilda en självförstärkande cykel. Stuprör i styrningen ger upphov till fragmenterade lösningar. Organisationen anpassar sig till fragmenteringen och utvecklar lokala punktlösningar. Punktlösningarna skapar nya beroenden som i sin tur försvårar förändring av de ursprungliga strukturerna. Resultatet riskerar att bli en organisation som blir alltmer digital, men inte nödvändigtvis mer sammanhållen eller förändringsbar.
+          </p>
+
+          <h3>Vad betraktar deltagarna som skuld?</h3>
+          <p>
+            Inför det andra tillfället hade deltagarna fått i uppgift att identifiera ett system, avtal eller arbetssätt som begränsade deras organisations handlingsutrymme. Bland svaren fanns inlåst information, avsaknad av API:er, manuella arbetssätt, stuprör, gamla avtal, personberoenden, vattenfallsmetodik och upphandlingar där samma system köps igen.
+          </p>
+          <p>
+            När vi sedan frågade vad deltagarna skulle definiera som social respektive teknisk skuld framträdde ett intressant mönster. Bland exemplen på social skuld dominerade styrning, kultur, ledning, kompetens och oklart ansvar. Bland exemplen på teknisk skuld fanns gamla system, låsta data, bristande interoperabilitet och avsaknad av avveckling – men även kompetens, upphandling och invanda arbetssätt. Att kompetens återkommer även i svaren om teknisk skuld är intressant. Det illustrerar hur svårt det är att dra en tydlig gräns mellan det sociala och det tekniska. Ett tekniskt problem kan ha en organisatorisk grundorsak, precis som ett organisatoriskt problem kan vara en konsekvens av tidigare tekniska beslut.
+          </p>
+          <p>
+            På frågan om hur väl begreppet socio-teknisk skuld fångar verkligheten i den egna organisationen blev genomsnittet <strong>4,2 av 5</strong>, baserat på 25 svar. Det är naturligtvis inte en vetenskaplig undersökning, men igenkänningen hos deltagarna är påtaglig.
+          </p>
+
+          <h3>Från igenkänning till frustration</h3>
+          <p>
+            När deltagarna fick beskriva sina spontana känslor efter teoripasset återkom ord som igenkänning, frustration och uppgivenhet, men också uttryck som:
+          </p>
+          <blockquote>
+            <p>Vi vet ju detta.</p>
+            <p>Vi vet, men hur ändra?</p>
+            <p>Politiker borde höra.</p>
+            <p>Förvaltningschefer saknas.</p>
+            <p>Behöver energi att börja göra.</p>
+          </blockquote>
+          <p>
+            När vi frågade vilket hinder som var mest underskattat i den egna organisationen återkom ledningens kompetens, styrning, mandat, förändringsmotstånd och avsaknaden av helhetsperspektiv. En av deltagarna formulerade det särskilt tänkvärt:
+          </p>
+          <blockquote>
+            <p>Vi som sitter här är fel målgrupp(?!).</p>
+          </blockquote>
+          <p>
+            Det sätter fingret på ett dilemma: de personer som har störst kunskap om problemen och som arbetar närmast dem är inte nödvändigtvis de personer som har mandat att förändra de strukturer som orsakar dem. Att ytterligare utbilda digitaliseringsstrateger och IT-specialister är naturligtvis värdefullt. Men om kunskapen inte når de personer som fattar beslut om organisation, finansiering, styrning och verksamhetsutveckling riskerar vi att skapa ännu mer frustration hos dem som redan förstår problemet.
+          </p>
+
+          <h2>3. Att styra mot långsiktig förmåga – principer som faktiskt styr</h2>
+          <p>
+            Vid det tredje tillfället förflyttade vi oss från problembeskrivning till möjliga lösningar. Utgångspunkten var de designprinciper som jag tagit fram inom ramen för min forskning och som jag tidigare beskrivit i blogginlägget <a href="../principer-digitala-arvet/"><em>Principer för hantering av det digitala arvet</em></a>.
+          </p>
+          <p>
+            Principerna är grupperade i tre familjer.
+          </p>
+
+          <h3>Medborgarcentrering – varför vi behöver förändras</h3>
+          <p>
+            Utgångspunkten behöver vara invånarens eller företagarens behov, inte kommunens interna organisation eller systemlandskap. Tillgänglighet, aktualitet, handlingsbarhet, transparens och personalisering är här centrala egenskaper – den som har ett ärende hos kommunen ska inte behöva förstå hur kommunen är organiserad för att kunna uträtta det.
+          </p>
+
+          <h3>Överförbarhet – hur vi möjliggör förändring</h3>
+          <p>
+            Vi behöver bygga modulärt, använda öppna standarder och standardiserade API:er, möjliggöra återanvändning och i större utsträckning använda och bidra till öppen källkod. Det handlar inte enbart om att kunna återanvända lösningar mellan kommuner, utan också om att kunna byta ut enskilda komponenter utan att behöva byta ut allt annat som blivit beroende av dem.
+          </p>
+
+          <h3>Styrning – hur vi skapar rådighet</h3>
+          <p>
+            Kommunen behöver kunna förstå, förklara, förändra, förvalta och byta ut sina digitala lösningar över tid. Det förutsätter kontroll över informationen, transparens i algoritmer och regler, sunda upphandlingsförfaranden, fungerande förvaltarskap av öppen källkod och en aktiv vilja att motverka status quo.
+          </p>
+          <p>
+            Principfamiljerna är ömsesidigt beroende av varandra. Vi kan ha höga ambitioner kring medborgarcentrering, men om vi saknar tillgång till informationen eller inte kan integrera våra system blir ambitionerna svåra att realisera.
+          </p>
+
+          <h3>Styrningen upplevs som viktigast – men där har vi kommit kortast</h3>
+          <p>
+            När deltagarna fick välja vilken principfamilj de ansåg vara viktigast för att komma framåt blev resultatet följande:
+          </p>
+          <div class="table-wrap table-narrow" role="region" aria-label="Tabell: Vilken principfamilj är viktigast för att komma framåt?" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Principfamilj</th><th scope="col" class="num">Antal svar</th><th scope="col" class="num">Andel</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Styrning</th><td class="num">10</td><td class="num">56&nbsp;%</td></tr>
+                <tr><th scope="row">Överförbarhet</th><td class="num">5</td><td class="num">28&nbsp;%</td></tr>
+                <tr><th scope="row">Medborgarcentrering</th><td class="num">3</td><td class="num">17&nbsp;%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            När deltagarna sedan bedömde hur långt deras organisation kommit inom respektive principfamilj, på en skala från 1 till 5, blev genomsnittet:
+          </p>
+          <div class="table-wrap table-narrow" role="region" aria-label="Tabell: Bedömd nivå per principfamilj" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Principfamilj</th><th scope="col" class="num">Bedömd nivå</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Medborgarcentrering</th><td class="num">2,6</td></tr>
+                <tr><th scope="row">Överförbarhet</th><td class="num">2,5</td></tr>
+                <tr><th scope="row">Styrning</th><td class="num">2,4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Det område som flest ansåg vara viktigast för att komma framåt var alltså också det område där deltagarna bedömde att deras organisationer kommit kortast, även om skillnaderna i bedömd nivå var små. Jag tolkar inte det lägre antalet röster på medborgarcentrering som att deltagarna tycker att invånarnas behov är mindre viktiga. Snarare kan det vara ett uttryck för att de upplever att de saknar de styrningsmässiga och tekniska förutsättningar som behövs för att faktiskt åstadkomma medborgarcentrering.
+          </p>
+          <p>
+            På frågan om vilka hinder som först skulle behöva övervinnas återkom stuprör, okunskap, ovilja att styra, makt, befogenheter och invanda arbetssätt. Återigen hamnar vi i stor utsträckning i den sociala skulden.
+          </p>
+
+          <h3>Skolskjuts som exempel</h3>
+          <p>
+            Under webbinariet använde jag skolskjuts som ett konkret exempel på hur de tre principfamiljerna tillsammans möjliggör ett annat sätt att bedriva kommunal verksamhet. I stället för att bygga en e-tjänst där vårdnadshavaren fyller i uppgifter som kommunen i många fall redan har, och där en handläggare sedan manuellt kontrollerar uppgifterna, kan vi utgå från den information kommunen redan förfogar över, göra automatiserade förhandskontroller och erbjuda vårdnadshavaren en betydligt enklare process. Det förutsätter naturligtvis att informationsanvändningen är rättsligt tillåten, att informationen är tillförlitlig och att de regler som används kan granskas och förklaras. Tekniskt är mycket av detta fullt möjligt. Men för att realisera det behöver vi tillgång till informationen, interoperabilitet mellan system, förändrade arbetssätt och en svängning mot utveckling och styrning som möjliggör detta. Det räcker alltså inte att upphandla en bättre e-tjänsteplattform.
+          </p>
+
+          <h3>Om principerna aldrig får oss att säga nej – är de då styrande?</h3>
+          <p>
+            Vi ägnade också tid åt styrningsdilemman, som hur vi ska kunna finansiera iterativ utveckling när budgetmodellen förutsätter en på förhand definierad omfattning. När ska vi köpa en färdig lösning och när ska vi utveckla tillsammans med andra? Vilka krav behöver vi ställa i nästa stora upphandling? Vilken infrastruktur behöver finnas på plats innan vi gör en större AI-satsning? Det är i dessa situationer som våra principer behöver göra skillnad.
+          </p>
+          <p>
+            Om en arkitekturprincip inte kan påverka ett investeringsbeslut, en upphandling eller en avtalsförlängning är den i praktiken snarare en ambition än en styrande princip.
+          </p>
+
+          <h2>4. Från insikt till handling – vad gör jag på måndag?</h2>
+          <p>
+            Vid det avslutande webbinariet den 8 december knöt vi ihop höstens diskussioner.
+          </p>
+          <p>
+            Ett centralt budskap var att vi behöver sluta leta efter den enskilda åtgärd som ska lösa alla våra problem. Det finns ingen ny plattform, ingen AI-strategi, ingen upphandling och ingen omorganisation som på egen hand kommer att lösa upp decennier av ackumulerad socio-teknisk skuld.
+          </p>
+          <blockquote>
+            <p><strong>Skulden byggdes upp beslut för beslut. Den behöver också monteras ned beslut för beslut.</strong></p>
+          </blockquote>
+          <p>
+            En lokal särlösning här, en proprietär integration där, en avtalsförlängning som inte ifrågasätts, ytterligare en manuell rutin och ytterligare ett projekt där ingen har ansvar för den långsiktiga förvaltningen. Varje beslut kan vara fullt rimligt betraktat för sig, men tillsammans kan de få konsekvenser som ingen enskild beslutsfattare haft för avsikt att skapa. På motsvarande sätt kan en mängd små, medvetna beslut i en gemensam riktning successivt öka vårt handlingsutrymme.
+          </p>
+
+          <h3>Olika roller har olika nycklar</h3>
+          <p>
+            Det är viktigt att inse att ansvaret för förändringen är fördelat över flera roller.
+          </p>
+          <div class="table-wrap" role="region" aria-label="Tabell: Vad olika roller konkret kan göra" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Roll</th><th scope="col">Vad kan du konkret göra?</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Digitaliseringschef</th><td>Inför arkitekturgranskning inför investeringar. Pröva köp, egenutveckling och samverkan som likvärdiga alternativ. Kravställ frikoppling och öppna gränssnitt. Följ upp minskade beroenden.</td></tr>
+                <tr><th scope="row">Upphandlare</th><td>Utmana gamla kravmallar. Ställ verifierbara krav på dataexport, API:er och exitmöjligheter. Följ upp att kraven faktiskt uppfylls under avtalstiden.</td></tr>
+                <tr><th scope="row">Verksamhetschef</th><td>Utgå från invånarens hela process. Ompröva arbetssätten innan de digitaliseras. Följ upp verksamhetseffekter i stället för enbart systeminföranden.</td></tr>
+                <tr><th scope="row">Politisk ledning</th><td>Ge mandat till samordning, skapa långsiktiga finansieringsförutsättningar och efterfråga effekter, minskad sårbarhet och ökad rådighet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Ingen av dessa roller kan ensam lösa problemet. Men samtliga kan bidra till att antingen bygga upp eller montera ned den socio-tekniska skulden.
+          </p>
+          <p>
+            Ta exempelvis en kommande avtalsförnyelse för ett verksamhetssystem. Verksamhetschefen behöver ompröva verksamhetens behov, digitaliseringschefen behöver identifiera vad som kan frikopplas eller återanvändas, upphandlaren behöver säkerställa framtida handlingsalternativ och den politiska ledningen behöver vid behov skapa mandat och finansieringsförutsättningar. En avtalsförnyelse är inte enbart en administrativ aktivitet, den är också ett strategiskt vägval för den digitala infrastrukturen.
+          </p>
+
+          <h3>Sex påståenden att diskutera i den egna organisationen</h3>
+          <p>
+            För att få till en diskussion under det avslutande tillfället formulerade jag sex medvetet lite provocerande påståenden. Jag tycker att de med fördel kan användas som diskussionsunderlag i såväl digitaliseringsorganisationer som kommunledningar och politiska nämnder.
+          </p>
+          <ol>
+            <li>Om vi fortsätter att bygga separata e-tjänster kommer vi aldrig att bryta våra silos.</li>
+            <li>Så länge vi upphandlar verksamhetsspecifika helhetslösningar får vi aldrig ett sammanhållet invånar- och företagarmöte.</li>
+            <li>Att automatisera en dålig process är att permanenta den.</li>
+            <li>Om vi inte kan lämna vår leverantör har vi inte rådighet över vår digitala infrastruktur.</li>
+            <li>Så länge varje förvaltning optimerar sin egen budget kommer kommunen som helhet att betala mer.</li>
+            <li>Om principerna inte får oss att säga nej till något är de inte styrande.</li>
+          </ol>
+          <p>
+            Påståendena är avsiktligt kategoriska och det intressanta är inte huruvida man håller med om samtliga, utan vilka förutsättningar som behöver förändras, vilka undantag som finns och vilka konkreta beslut diskussionen bör få konsekvenser för. Diskussionerna blev intressanta, särskilt kring punkt 1, då e-tjänster som begrepp och lösning verkligen är cementerat i kommun-Sverige.
+          </p>
+
+          <h2>Mina fem viktigaste reflektioner från hösten</h2>
+          <p>
+            När jag summerar höstens fyra tillfällen, och framför allt deltagarnas svar och reflektioner, är det fem saker som jag tycker är särskilt värda att ta med sig.
+          </p>
+
+          <h3>1. Vi har i stor utsträckning en gemensam problembild</h3>
+          <p>
+            Igenkänningen mellan olika organisationer är tydlig. Stuprör, inlåsning, otydlig styrning, bristande kompetens och svårigheter att realisera verksamhetsnyttor återkommer. Det borde ge oss betydligt bättre förutsättningar att samverka kring både tekniska lösningar och organisatoriska förändringar än vad vi hittills lyckats med.
+          </p>
+
+          <h3>2. Kunskap är nödvändig – men inte tillräcklig</h3>
+          <p>
+            Frustrationen i flera av deltagarnas svar handlar inte om att de just upptäckt problemen, utan om att de känt till dem under lång tid utan att ha kunnat åstadkomma tillräcklig förändring. Här finns en tydlig koppling till det jag skrev om i mitt förra blogginlägg, <a href="../radighet/">Rådighet – mer aktuellt än någonsin, men hur går vi från ord till handling?</a>, och Carl Heaths forskning om hur kapacitet och mandat behöver hållas samman i faktiskt handlande. Om de som har kapaciteten saknar mandat, och de som har mandatet saknar tillräcklig förståelse, hjälper det inte nödvändigtvis att ytterligare öka kompetensen hos den förstnämnda gruppen.
+          </p>
+
+          <h3>3. Den sociala skulden är kanske vår största utmaning</h3>
+          <p>
+            Det är påtagligt hur ofta deltagarna återkommer till styrning, kultur, ledarskap, kompetens och mandat, även när vi diskuterar tekniska problem. Det betyder inte att den tekniska skulden är oviktig, men om vi inte samtidigt förändrar de organisatoriska förutsättningar som gett upphov till den tekniska skulden riskerar vi att bygga upp den igen, även om vi byter ut alla våra gamla system.
+          </p>
+
+          <h3>4. Vi behöver bli bättre på att följa upp förmåga och inte bara leverans</h3>
+          <p>
+            Hur många e-tjänster har vi byggt? Hur många system har vi infört? Hur många processer har vi automatiserat? Hur många AI-assistenter har vi skapat? Det är relativt enkla saker att mäta, men vad säger de egentligen om vår långsiktiga digitala förmåga? Jag skulle vilja se att vi i betydligt större utsträckning följer upp frågor som:
+          </p>
+          <ul>
+            <li>Har vi minskat våra kritiska leverantörsberoenden?</li>
+            <li>Kan vi återanvända information och funktionalitet i nya sammanhang?</li>
+            <li>Har vi förbättrat vår förmåga att byta ut delar av infrastrukturen?</li>
+            <li>Har vi minskat dubbelarbete och brutit organisatoriska stuprör?</li>
+            <li>Har vi förändrat verksamhetens arbetssätt?</li>
+            <li>Har det blivit enklare för invånare och företagare att ha med kommunen att göra?</li>
+          </ul>
+          <p>
+            Om vi inte gör det finns en risk att vi hamnar i det som jag i ett tidigare blogginlägg benämnt <a href="../digital-skonmalning/"><em>digital skönmålning</em></a> – att vi beskriver en förändring som är större än den vi faktiskt åstadkommit.
+          </p>
+
+          <h3>5. Vi behöver samverka kring mer än teknik</h3>
+          <p>
+            Det är naturligt att diskutera gemensamma plattformar, standarder, öppen källkod och gemensam utveckling. Men om våra största hinder i stor utsträckning handlar om styrning och organisation behöver vi även samverka kring dessa frågor. Gemensamma styrande principer, upphandlingskrav, förvaltningsmodeller, finansieringsformer och metoder för uppföljning borde vara minst lika intressanta att utveckla tillsammans som de tekniska lösningarna. Vi har 290 kommuner i Sverige, och det finns ingen anledning att samtliga ska behöva göra samma misstag, upptäcka samma problem och var för sig utveckla lösningar på dem.
+          </p>
+
+          <h2>Gör en egen måndagslista</h2>
+          <p>
+            Inför det sista webbinariet fick deltagarna i uppgift att ta fram en personlig måndagslista med tre konkreta åtgärder som de själva kunde ta initiativ till inom ramen för sitt mandat. Jag skulle vilja uppmana även dig som läser detta att göra samma sak.
+          </p>
+          <ul>
+            <li><strong>På måndag:</strong> Vilket konkret initiativ kan jag ta?</li>
+            <li><strong>Inom en månad:</strong> Vad ska jag ha påbörjat, och tillsammans med vem?</li>
+            <li><strong>Inom sex månader:</strong> Vilken upphandling, avtalsförnyelse, investering eller annat beslut ska jag ha påverkat?</li>
+            <li><strong>Uppföljning:</strong> Hur vet jag att åtgärden faktiskt har gjort skillnad?</li>
+          </ul>
+          <p>
+            Försök att koppla åtgärderna till verkliga beslut som kommer att fattas i din organisation. Det är ofta betydligt mer verkningsfullt än att formulera ytterligare en övergripande ambition om digital transformation. Ställ också en enkel fråga inför varje åtgärd: minskar den vår befintliga socio-tekniska skuld, eller minskar den risken för att vi bygger upp ny?
+          </p>
+
+          <h2>Avslutningsvis</h2>
+          <p>
+            Ett stort tack till Adda för möjligheten att genomföra den här webbinarieserien, och framför allt till alla deltagare som bidragit med kloka reflektioner, erfarenheter och diskussioner under hösten. Det finns en frustration i många av svaren, men det finns också en stor kunskap, ett engagemang och en vilja till förändring. Utmaningen framåt är att omsätta detta i faktisk handlingsförmåga. Vi behöver ha tålamod, men tålamod får inte förväxlas med passivitet. Långsiktighet innebär inte att vi kan vänta med att börja – snarare tvärtom. Den bästa tidpunkten att börja bygga en ändamålsenlig digital infrastruktur var förmodligen för många år sedan. Den näst bästa tidpunkten är nu!
+          </p>
+          <blockquote>
+            <p><strong>Vi behöver inte lösa allt på måndag. Men vi behöver fatta nästa beslut på ett sätt som gör morgondagens förändring lättare.</strong></p>
+          </blockquote>
+
+          <h2>Referenser och vidare läsning</h2>
+          <ul class="references">
+            <li>Hanseth, O. &amp; Lyytinen, K. (2010). Design theory for dynamic complexity in information infrastructures: the case of building internet. <em>Journal of Information Technology</em>, 25, 1–19.</li>
+            <li>Star, S. L. &amp; Ruhleder, K. (1996). Steps toward an ecology of infrastructure: Design and access for large information spaces. <em>Information Systems Research</em>, 7(1), 111–134.</li>
+            <li>Vial, G. (2019). Understanding digital transformation: A review and a research agenda. <em>The Journal of Strategic Information Systems</em>, 28(2), 118–144.</li>
+            <li>Heath, C. (2026). <a href="https://hdl.handle.net/2077/93411" rel="noopener noreferrer"><em>Rådighet i omställning</em></a>. Doktorsavhandling, Göteborgs universitet.</li>
+            <li><a href="https://www.adda.se/kompetensforum/" rel="noopener noreferrer">Adda – Kompetensforum för välfärdens digitalisering</a></li>
+            <li><a href="../../tjanster/socio-teknisk-skuld/">Socio-teknisk skuld</a></li>
+            <li><a href="../20-80/">20/80-tumregeln i digital transformation</a></li>
+            <li><a href="../nio-utmaningar/">Nio utmaningar som bromsar kommunernas digitala transformation</a></li>
+            <li><a href="../principer-digitala-arvet/">Principer för hantering av det digitala arvet</a></li>
+            <li><a href="../nyttan-tappas-bort/">När nyttan tappas bort: om Leman Isiks avhandling, digitalisering och socio-teknisk skuld</a></li>
+            <li><a href="../digital-skonmalning/">Digital skönmålning – när berättelsen om förändring springer före verkligheten</a></li>
+            <li><a href="../radighet/">Rådighet – mer aktuellt än någonsin, men hur går vi från ord till handling?</a></li>
+          </ul>
+
+          <a class="back-link" href="../">← Tillbaka till bloggen</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Externa profiler">
+        <ul class="social-links">
+          <li><a href="https://www.linkedin.com/in/per-persson-48aa0059" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=2Fz8UZoAAAAJ&amp;hl=sv" rel="noopener noreferrer" target="_blank">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0006-0369-8311" rel="noopener noreferrer" target="_blank">ORCID</a></li>
+          <li><a href="https://github.com/pellep99" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+          <li><a href="https://matrix.to/#/@phd-persson:matrix.org" rel="noopener noreferrer" target="_blank">Matrix</a></li>
+        </ul>
+      </nav>
+      <p>&copy; Per Persson. Alla rättigheter förbehållna.</p>
+    </div>
+  </footer>
+</body>
+</html>
