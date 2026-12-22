@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register of Socio-Technical Debt – Per Persson, Ph.D.</title>
-  <meta name="description" content="Searchable register of all 79 categories of socio-technical debt (STeD), sorted into social and technical debt, with definitions, sources and the history of the concept from Cunningham's 1992 metaphor to today's unifying construct.">
+  <meta name="description" content="Searchable register of all 82 categories of socio-technical debt (STeD), sorted into social and technical debt, with definitions, sources and the history of the concept from Cunningham's 1992 metaphor to today's unifying construct.">
 
   <!-- Språkversioner -->
   <link rel="alternate" hreflang="sv" href="https://phd-persson.se/tjanster/socio-teknisk-skuld/">
@@ -20,7 +20,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Register of Socio-Technical Debt">
-  <meta property="og:description" content="All 79 categories of socio-technical debt in a searchable register, with definitions, sources and the history of the concept.">
+  <meta property="og:description" content="All 82 categories of socio-technical debt in a searchable register, with definitions, sources and the history of the concept.">
   <meta property="og:image" content="https://phd-persson.se/images/phd-persson-og.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://phd-persson.se/tjanster/socio-teknisk-skuld/en/">
@@ -751,11 +751,11 @@
           Socio-technical debt (STeD) occurs when past social and/or technical decisions lead to inefficiencies or increased risks in designing, building, maintaining, managing or using digital solutions, which in turn hampers the organisation's ability to create value and reach its goals. The register collects every category of debt identified in my <a href="https://gupea.ub.gu.se/items/01e1caf1-9259-4b74-aafa-ba75a306b06c" rel="noopener">doctoral thesis</a> and in literature published since, sorted by whether the debt resides in the technical artefact or in the social structures around it.
         </p>
         <ul class="hero-facts" aria-label="The register in numbers">
-          <li><strong>79</strong> categories</li>
-          <li class="fact-social"><strong>33</strong> social debt</li>
-          <li class="fact-technical"><strong>46</strong> technical debt</li>
-          <li><strong>34</strong> added after the thesis</li>
-          <li><strong>26</strong> sub-categories</li>
+          <li><strong>82</strong> categories</li>
+          <li class="fact-social"><strong>34</strong> social debt</li>
+          <li class="fact-technical"><strong>48</strong> technical debt</li>
+          <li><strong>37</strong> added after the thesis</li>
+          <li><strong>27</strong> sub-categories</li>
           <li><strong>4</strong> umbrella concepts</li>
           <li><a href="./visualisation/">Visualisation of how it all fits together</a></li>
           <li><a href="#historia-title">History of the concept</a></li>
@@ -770,7 +770,7 @@
           Search by English or Swedish name, or by words in the description. Filter by domain (social or technical) and by the umbrella concept within which the category was originally defined. Each entry states the source of its definition.
         </p>
         <p class="section-intro">
-          The register covers the categories of the thesis plus 34 categories not included in the thesis, added in 2026 after a literature review and tagged <em>New</em>. 26 of the categories are arranged as sub-categories of another category, which is stated on the card with a link to the parent category. The arrangement is based on the literature review and my own assessment, and also applies to several of the thesis's original categories. All categories still have their own cards and can be searched.
+          The register covers the categories of the thesis plus 37 categories not included in the thesis, added in 2026 after a literature review and tagged <em>New</em>. 27 of the categories are arranged as sub-categories of another category, which is stated on the card with a link to the parent category. The arrangement is based on the literature review and my own assessment, and also applies to several of the thesis's original categories. All categories still have their own cards and can be searched.
         </p>
         <div class="naming-note" role="note">
           <h3>About the names: the English terms are the established ones</h3>
@@ -809,12 +809,12 @@
           </div>
         </form>
 
-        <p class="result-count" id="result-count" aria-live="polite" aria-atomic="true">Showing 79 of 79 categories.</p>
+        <p class="result-count" id="result-count" aria-live="polite" aria-atomic="true">Showing 82 of 82 categories.</p>
 
         <div class="domain domain-social" id="domain-social">
           <div class="domain-header">
             <h3>Social debt <span class="domain-alt">(<span lang="sv">social skuld</span>)</span></h3>
-            <span class="domain-count" data-count-for="social">33 categories</span>
+            <span class="domain-count" data-count-for="social">34 categories</span>
           </div>
           <p class="domain-def">
             Social debt emerges from failures in communication, management and the organisation of development processes. Examples are poor team-management practices, flawed prioritisation and communication breakdown between business units and the IT department. The debt is accumulated through social decisions and resides in structures, roles and relationships rather than in the technology.
@@ -1064,7 +1064,7 @@
               <li class="tag tag-origin"><abbr title="Technical debt (traditional)">TD</abbr></li><li class="tag tag-origin"><abbr title="Digital debt">DD</abbr></li>
             </ul>
             <p class="entry-desc">Trade-offs made with respect to what requirements the development team needs to implement or how to implement them. The distance between the optimal requirements specification and the actual system implementation.</p>
-            <p class="entry-relation"><strong>Sub-categories:</strong> <a href="#domain-debt">Domain debt</a>.</p>
+            <p class="entry-relation"><strong>Sub-categories:</strong> <a href="#domain-debt">Domain debt</a>, <a href="#veracity-debt">Veracity debt</a>.</p>
             <p class="entry-source">Source: Rios et al., 2018; Li et al., 2015</p>
           </li>
           <li class="entry" id="resource-management-debt" data-domain="social" data-origin="ny" data-search="resurshanteringsskuld resource management debt debt resulting from inadequate allocation, development, or monitoring of human, financial, and technical resources needed over the system lifecycle. kapiyasheva m.fl., 2026 kapiyasheva et al., 2026  management debt sub-category added to the register after the thesis; not part of the thesis&#x27;s figure 2">
@@ -1127,6 +1127,16 @@
             <p class="entry-relation"><strong>Sub-categories:</strong> <a href="#team-collaboration-debt">Team collaboration debt</a>, <a href="#team-communication-debt">Team communication debt</a>. Groups frictions within and between teams.</p>
             <p class="entry-source">Source: Kapiyasheva et al., 2026</p>
           </li>
+          <li class="entry" id="turnover-technical-debt" data-domain="social" data-origin="ny" data-search="personalomsättningsskuld turnover technical debt technical debt that arises when developers leave a project and leave behind artefacts that others find difficult to work with. its hallmark is that two properties occur together: ownership is centralised, and the artefact is hard to understand and poorly documented. verdecchia m.fl., 2026 verdecchia et al., 2026 a category in its own right. placed under social debt because it arises from a relationship between people and artefacts, although it shows in the artefacts. overlaps people debt, knowledge debt and competence debt, and can also be seen as a cause-specific form of documentation debt.  added to the register after the thesis; not part of the thesis&#x27;s figure 2">
+            <h4 class="entry-title">Turnover technical debt <span class="entry-alt">(<span lang="sv">Personalomsättningsskuld</span>)</span></h4>
+            <ul class="tags" aria-label="Classification">
+              <li class="tag tag-social">Social debt</li>
+              <li class="tag tag-origin"><abbr title="Added to the register after the thesis; not part of the thesis&#x27;s figure 2">New</abbr></li>
+            </ul>
+            <p class="entry-desc">Technical debt that arises when developers leave a project and leave behind artefacts that others find difficult to work with. Its hallmark is that two properties occur together: ownership is centralised, and the artefact is hard to understand and poorly documented.</p>
+            <p class="entry-relation">A category in its own right. Placed under social debt because it arises from a relationship between people and artefacts, although it shows in the artefacts. Overlaps <a href="#people-debt">People debt</a>, <a href="#knowledge-debt">Knowledge debt</a> and <a href="#competence-debt">Competence debt</a>, and can also be seen as a cause-specific form of <a href="#documentation-debt">Documentation debt</a>.</p>
+            <p class="entry-source">Source: Verdecchia et al., 2026</p>
+          </li>
           <li class="entry" id="user-satisfaction-debt" data-domain="social" data-origin="tyd" data-search="användarnöjdhetsskuld user-satisfaction debt deficiencies in user satisfaction affect users&#x27; willingness to work actively with the it function to create improvements. frustration with it systems and low engagement. magnusson m.fl., 2018 magnusson et al., 2018   technology debt">
             <h4 class="entry-title">User-satisfaction debt <span class="entry-alt">(<span lang="sv">Användarnöjdhetsskuld</span>)</span></h4>
             <ul class="tags" aria-label="Classification">
@@ -1152,7 +1162,7 @@
         <div class="domain domain-technical" id="domain-technical">
           <div class="domain-header">
             <h3>Technical debt <span class="domain-alt">(<span lang="sv">teknisk skuld</span>)</span></h3>
-            <span class="domain-count" data-count-for="technical">46 categories</span>
+            <span class="domain-count" data-count-for="technical">48 categories</span>
           </div>
           <p class="domain-def">
             Technical debt is a collection of design or implementation constructs that are expedient in the short term but set up a technical context that can make future changes more costly or impossible. It presents an actual or contingent liability whose impact is limited to internal system qualities, primarily maintainability and evolvability. It resides in artefacts such as code, architecture, databases and testing frameworks.
@@ -1511,6 +1521,16 @@
             <p class="entry-relation">A category in its own right. Its causes largely lie in <a href="#documentation-debt">Documentation debt</a>, <a href="#versioning-debt">Versioning debt</a>, <a href="#dependency-debt">Dependency debt</a> and <a href="#pipeline-debt">Pipeline debt</a>; especially relevant for research software and AI/ML systems.</p>
             <p class="entry-source">Source: Hassan et al., 2024; Hassan et al., 2025</p>
           </li>
+          <li class="entry" id="scientific-debt" data-domain="technical" data-origin="ny" data-search="vetenskaplig skuld scientific debt sub-optimal scientific practices, assumptions and inaccuracies that are built into software when research findings are translated into code, and that may undermine the validity of the results. awon, 2024; melin m.fl., 2025; melin m.fl., 2026 awon, 2024; melin et al., 2025; melin et al., 2026 a category in its own right. the debt resides in the artefacts of research software but is socially rooted in research practice. closest to reproducibility debt, domain debt and modelling and simulation debt, and within research software it can also be seen as a parent of reproducibility debt.  added to the register after the thesis; not part of the thesis&#x27;s figure 2">
+            <h4 class="entry-title">Scientific debt <span class="entry-alt">(<span lang="sv">Vetenskaplig skuld</span>)</span></h4>
+            <ul class="tags" aria-label="Classification">
+              <li class="tag tag-technical">Technical debt</li>
+              <li class="tag tag-origin"><abbr title="Added to the register after the thesis; not part of the thesis&#x27;s figure 2">New</abbr></li>
+            </ul>
+            <p class="entry-desc">Sub-optimal scientific practices, assumptions and inaccuracies that are built into software when research findings are translated into code, and that may undermine the validity of the results.</p>
+            <p class="entry-relation">A category in its own right. The debt resides in the artefacts of research software but is socially rooted in research practice. Closest to <a href="#reproducibility-debt">Reproducibility debt</a>, <a href="#domain-debt">Domain debt</a> and <a href="#modelling-and-simulation-debt">Modelling and simulation debt</a>, and within research software it can also be seen as a parent of reproducibility debt.</p>
+            <p class="entry-source">Source: Awon, 2024; Melin et al., 2025; Melin et al., 2026</p>
+          </li>
           <li class="entry" id="security-debt" data-domain="technical" data-origin="td" data-search="säkerhetsskuld security debt a solution that compromises the security of the system, for example by introducing a particular breach of security. technical debt containing a security risk. silva m.fl., 2016; rindell m.fl., 2019 silva et al., 2016; rindell et al., 2019   technical debt (traditional)">
             <h4 class="entry-title">Security debt <span class="entry-alt">(<span lang="sv">Säkerhetsskuld</span>)</span></h4>
             <ul class="tags" aria-label="Classification">
@@ -1598,6 +1618,16 @@
             </ul>
             <p class="entry-desc">Defects and sub-optimal solutions in the implementation of variability management in software systems, for example opportunistic reuse that brings short-term benefits regardless of technical and architectural drawbacks in the medium and long term.</p>
             <p class="entry-source">Source: Wolfart et al., 2021</p>
+          </li>
+          <li class="entry" id="veracity-debt" data-domain="technical" data-origin="ny" data-search="sanningsenlighetsskuld veracity debt the consequences of sub-optimal decisions about requirements concerning truth, trust, authenticity and demonstrability in software systems. perera m.fl., 2024; perera m.fl., 2025 perera et al., 2024; perera et al., 2025 placed under requirements debt although it sits on the technical side, since the debt resides in the requirements artefacts. requirements debt sub-category added to the register after the thesis; not part of the thesis&#x27;s figure 2">
+            <h4 class="entry-title">Veracity debt <span class="entry-alt">(<span lang="sv">Sanningsenlighetsskuld</span>)</span></h4>
+            <ul class="tags" aria-label="Classification">
+              <li class="tag tag-technical">Technical debt</li>
+              <li class="tag tag-origin"><abbr title="Added to the register after the thesis; not part of the thesis&#x27;s figure 2">New</abbr></li><li class="tag tag-sub">Sub-category</li>
+            </ul>
+            <p class="entry-desc">The consequences of sub-optimal decisions about requirements concerning truth, trust, authenticity and demonstrability in software systems.</p>
+            <p class="entry-relation"><strong>Sub-category of</strong> <a href="#requirements-debt">Requirements debt</a> (social debt). Placed under requirements debt although it sits on the technical side, since the debt resides in the requirements artefacts.</p>
+            <p class="entry-source">Source: Perera et al., 2024; Perera et al., 2025</p>
           </li>
           <li class="entry" id="versioning-debt" data-domain="technical" data-origin="td" data-search="versionshanteringsskuld versioning debt problems in source-code versioning, such as unnecessary code forks. rios m.fl., 2018 rios et al., 2018   technical debt (traditional)">
             <h4 class="entry-title">Versioning debt <span class="entry-alt">(<span lang="sv">Versionshanteringsskuld</span>)</span></h4>
@@ -1870,6 +1900,7 @@
           <li>Aljohani, A., &amp; Do, H. (2025). PromptDebt: A comprehensive study of technical debt across LLM projects. <i>Proceedings of the 29th International Conference on Evaluation and Assessment in Software Engineering (EASE '25)</i>. ACM. https://doi.org/10.1145/3756681.3756976</li>
           <li>Admile, A., Choudhari, M., Kakade, A., Bidve, O., Kulkarni, D., Patil, P., &amp; Jadhav, A. (2025). CodeGuardian: A multi-agent RAG framework for collaborative code understanding optimization and software engineering.</li>
           <li>Arpteg, A., Brinne, B., Crnkovic-Friis, L., &amp; Bosch, J. (2018). Software engineering challenges of deep learning. <i>2018 44th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)</i>, Prague, Czech Republic, 50–59.</li>
+          <li>Awon, A. M. (2024). <i>Self-admitted scientific debt</i>. Master’s thesis, University of Victoria. https://dspace.library.uvic.ca/bitstreams/862ca44f-6240-440e-95a9-023f14eb359c/download</li>
           <li>Brahmi, Z., Ouni, A., Sayagh, M., &amp; Saied, M. A. (2026). Characterizing self-admitted technical debt generated by AI coding agents. ACM.</li>
           <li>Butt, T. A., Iqbal, M., &amp; Arshad, N. (2025). From policy to pipeline: A governance framework for AI development and operations pipelines. <i>IEEE Access</i>.</li>
           <li>Carvalho, L., Biazotto, J. P., Feitosa, D., et al. (2026). Technical debt management in continuous software engineering: State of the art and research agenda. <i>Journal of Software: Evolution and Process</i>.</li>
@@ -1887,11 +1918,15 @@
           <li>Kapiyasheva, D., Özcan-Top, Ö., et al. (2026). A process-centric mapping of non-technical debt instances to ISO/IEC 5338 in AI-enabled projects. <i>Software Quality Journal</i>.</li>
           <li>Lavallée, M., Beaulieu, G., &amp; Famelis, M. (2017). Supporting consensus-based software development: A vision paper. <i>MoDELS Satellite Events</i>.</li>
           <li>Lazar, J., Shachmut, K., Drummond, A., Wyant, J., Rosenblum, H., &amp; Eng, K. (2026). A born-accessible approach to technology design. <i>Interactions</i>, 33(5), 26–31.</li>
+          <li>Melin, E. L., Awon, A. M., Eisty, N. U., Ernst, N. A., &amp; Zhou, S. (2025). Exploring scientific debt: Harnessing AI for SATD identification in scientific software. arXiv:2511.17368.</li>
+          <li>Melin, E. L., Eisty, N. U., Watson, G., &amp; Malviya-Thakur, A. (2026). Multi-artifact analysis of self-admitted technical debt in scientific software. arXiv:2601.10850.</li>
           <li>Mukherjee, S. (2026). A formal model for ontology-driven data architecture: Complexity analysis, semantic grounding and multi-agent coordination. <i>2026 IEEE 3rd International Conference on Big Data Science and Engineering (ICBDSE)</i>, Kunming, China, 1–7.</li>
           <li>Nama, R. (2026). Agentic literacy debt: A structural problem the AI literacy field has not yet named. <i>AI and Ethics</i>. Springer. arXiv:2605.27396.</li>
           <li>Norling, K. (2024). <i>The Consensing Approach to Strategizing: The Dynamics of Dialogue in Public Sector Digital Transformation</i>. Doctoral dissertation, University of Gothenburg. GUPEA.</li>
           <li>Ohno, K., &amp; Hashimoto, S. (2026). Bridging the “ten walls” of Japanese healthcare data: A comprehensive semantic mapping … and institutional gap analysis. medRxiv.</li>
           <li>Ojameruaye, B., Bahsoon, R., &amp; Duboc, L. (2016). Sustainability debt: A portfolio-based approach for evaluating sustainability requirements in architectures. <i>Proceedings of the 38th ICSE Companion</i>.</li>
+          <li>Perera, J., Tempero, E., Tu, Y.-C., Blincoe, K., &amp; Galster, M. (2024). Towards quantifying requirements technical debt for software requirements concerning veracity: A perspective and research roadmap. arXiv:2407.00391.</li>
+          <li>Perera, J., Tempero, E., Tu, Y.-C., &amp; Blincoe, K. (2025). Veracity debt: Practitioners’ voices on managing software requirements concerning veracity. <i>Requirements Engineering: Foundation for Software Quality (REFSQ 2025)</i>. Springer. https://doi.org/10.1007/978-3-031-88531-0_2</li>
           <li>Petrozzino, C. (2021). Who pays for ethical debt in AI? <i>AI and Ethics</i>, 1, 205–208.</li>
           <li>Ramamoorti, S., Boumediene, S., Doty, M., Koritala, B., Masten, L. B., &amp; Miller, R. (2026). The intelligence may be artificial but the liability is real: The golden age of AI and the three hidden risks. <i>Journal of Information Technology Case and Application Research</i>, 1–7.</li>
           <li>Sankaranarayanan, S. (2026). Mitigating “epistemic debt” in generative AI-scaffolded novice programming using metacognitive scripts. arXiv:2602.20206.</li>
@@ -1902,6 +1937,7 @@
           <li>Tsai, S. (2026). Ghost intent: An effect of traceability collapse in GenAI-assisted SDLCs (March 5, 2026). Available at SSRN.</li>
           <li>Tukur, M., Adeyemo, H. B., Chen, T., Ali, N., Zarrad, A., et al. (2026). From AI technical debt to agentic technical debt: A systematic mapping of root causes and manifestations in agentic AI systems. arXiv:2608.01001.</li>
           <li>Tukur, M., Adeyemo, H. B., Chen, T., Ali, N., Zarrad, A., Kazman, R., Agus, M., &amp; Bahsoon, R. (2026). On AI safety and security technical debt in engineering AI-enabled systems. arXiv:2607.23365.</li>
+          <li>Verdecchia, R., Sarri, E., &amp; Vicario, E. (2026). “That developer left the project!”: An introduction and case study of turnover technical debt. <i>International Conference on Technical Debt (TechDebt 2026)</i>, Rio de Janeiro. https://robertoverdecchia.github.io/papers/TechDebt_2026.pdf</li>
           <li>Yang, Y., Verma, D., &amp; Anton, P. (2023). Technical debt in the engineering of complex systems. <i>Systems Engineering</i>. https://doi.org/10.1002/sys.21677</li>
         </ul>
       </div>
