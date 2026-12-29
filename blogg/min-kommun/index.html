@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Från Mina sidor till Min kommun – när kommunen tar initiativet – Per Persson, Ph.D.</title>
+  <meta name="description" content="Om kommunen redan vet var barnet bor och vilken skola det går i, varför måste vårdnadshavaren ansöka om skolskjuts? Prova Mina sidor i den påhittade kommunen Mittköping, där kommunen tar initiativet och AI-agenter agerar på invånarens uppdrag.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180x180.png">
+  <link rel="shortcut icon" href="../../favicon.ico">
+
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Från Mina sidor till Min kommun – när kommunen tar initiativet">
+  <meta property="og:description" content="Om kommunen redan vet var barnet bor och vilken skola det går i, varför måste vårdnadshavaren ansöka om skolskjuts? Prova Mina sidor i den påhittade kommunen Mittköping, där kommunen tar initiativet och AI-agenter agerar på invånarens uppdrag.">
+  <meta property="og:image" content="https://phd-persson.se/images/min-kommun-og.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://phd-persson.se/blogg/min-kommun/">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:author" content="Per Persson">
+  <meta property="article:section" content="Digital transformation">
+  <style>
+    :root {
+      /* Färger – WCAG 2.1 AA */
+      --color-bg: #ffffff;
+      --color-surface: #f6f7f9;
+      --color-text: #1a1d22;
+      --color-text-muted: #4a525c;
+      --color-primary: #1f4f8b;
+      --color-primary-hover: #163a66;
+      --color-border: #d8dde3;
+      --color-focus: #ffbf47;
+
+      /* Typografi */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-size-base: 1rem;
+      --line-height-base: 1.6;
+
+      /* Avstånd */
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Layout */
+      --content-max-width: 72rem;
+      --article-max-width: 44rem;
+      --radius: 0.5rem;
+      --touch-target: 2.75rem; /* 44px */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+
+    a { color: var(--color-primary); text-decoration: underline; }
+    a:hover { color: var(--color-primary-hover); }
+    a:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-primary);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* Sidhuvud */
+    .site-header {
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg);
+    }
+    .site-header .container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-md);
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .site-title a { color: var(--color-text); text-decoration: none; }
+
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--color-text);
+      text-decoration: none;
+      border-radius: var(--radius);
+    }
+    .site-nav a:hover { background: var(--color-surface); }
+    .site-nav a[aria-current="page"] {
+      background: var(--color-surface);
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .site-header .container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .site-title { font-size: 1.5rem; }
+    }
+
+    /* Artikel-hjälte */
+    .article-hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      background: var(--color-surface);
+    }
+    .article-hero .container {
+      max-width: var(--article-max-width);
+    }
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+      margin: 0 0 var(--space-md);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    .article-category {
+      display: inline-block;
+      padding: 0.125rem var(--space-sm);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .article-hero h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    @media (min-width: 640px) {
+      .article-hero h1 { font-size: 2.5rem; }
+    }
+    @media (min-width: 1024px) {
+      .article-hero h1 { font-size: 2.75rem; }
+    }
+
+    /* Artikel-innehåll */
+    .article-body {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+    .article-body .container {
+      max-width: var(--article-max-width);
+    }
+    .article-body h2 {
+      margin: var(--space-xl) 0 var(--space-md);
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+    .article-body h2:first-child {
+      margin-top: 0;
+    }
+    .article-body h3 {
+      margin: var(--space-lg) 0 var(--space-sm);
+      font-size: 1.1875rem;
+      line-height: 1.3;
+    }
+    .article-body blockquote {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-surface);
+      border-left: 3px solid var(--color-primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-style: italic;
+      color: var(--color-text-muted);
+    }
+    .article-body blockquote p {
+      margin: 0;
+    }
+    .article-body p {
+      margin: 0 0 var(--space-md);
+    }
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+    .article-lead {
+      font-size: 1.125rem;
+      color: var(--color-text-muted);
+    }
+    .article-body sup {
+      line-height: 0;
+    }
+    .article-body sup a {
+      text-decoration: none;
+    }
+    .article-body ul {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+    }
+    .article-body li {
+      margin-bottom: var(--space-xs);
+    }
+    .article-body li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Illustration */
+    .article-figure {
+      margin: 0 0 var(--space-md);
+    }
+    .article-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .article-figure figcaption {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    @media (min-width: 640px) {
+      .article-figure-right {
+        float: right;
+        width: 18rem;
+        max-width: 50%;
+        margin: 0 0 var(--space-md) var(--space-lg);
+      }
+    }
+
+    /* Referenser */
+    .references {
+      list-style: none;
+      margin: 0 0 var(--space-md);
+      padding: 0;
+      font-size: 0.9375rem;
+    }
+    .references li {
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-lg);
+      text-indent: calc(-1 * var(--space-lg));
+    }
+    .references li:last-child {
+      margin-bottom: 0;
+    }
+    .references li:target {
+      background: var(--color-surface);
+    }
+    .references a {
+      word-break: break-word;
+    }
+
+    /* Tillbaka-länk */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      margin-top: var(--space-xl);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--color-primary);
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg);
+      font-weight: 600;
+    }
+    .back-link:hover {
+      border-color: var(--color-primary);
+      background: var(--color-surface);
+    }
+
+    /* Sidfot */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+    .social-links {
+      list-style: none;
+      margin: 0 0 var(--space-md);
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--color-primary);
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg);
+    }
+    .social-links a:hover {
+      border-color: var(--color-primary);
+      background: var(--color-surface);
+    }
+    .article-body blockquote p + p {
+      margin-top: var(--space-xs);
+    }
+    .article-body ol {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+    }
+
+    /* Tabeller */
+    .table-wrap {
+      margin: 0 0 var(--space-md);
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+    }
+    .table-wrap:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+    .table-wrap table {
+      width: 100%;
+      min-width: 28rem;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .table-narrow table {
+      min-width: 0;
+    }
+    .table-wrap th,
+    .table-wrap td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .table-wrap .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .table-wrap thead th {
+      background: var(--color-surface);
+      font-weight: 700;
+    }
+    .table-wrap tbody th {
+      font-weight: 600;
+    }
+    .table-wrap tbody tr:last-child th,
+    .table-wrap tbody tr:last-child td {
+      border-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till huvudinnehåll</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="site-title"><a href="../../" aria-label="Per Persson, Ph.D. – startsida">Per Persson, Ph.D.</a></p>
+      <nav class="site-nav" aria-label="Huvudnavigation">
+        <ul>
+          <li><a href="../../">Hem</a></li>
+          <li><a href="../../publikationer/">Publikationer</a></li>
+          <li><a href="../../blogg/" aria-current="page">Blogg</a></li>
+          <li><a href="../../tjanster/">Tjänster</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero">
+        <div class="container">
+          <p class="article-meta">
+            <span class="article-category">Digital transformation</span>
+            <span><time datetime="2026-12-29">29 december 2026</time></span>
+          </p>
+          <h1>Från Mina sidor till Min kommun – när kommunen tar initiativet</h1>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container">
+          <p class="article-lead">
+            <em>Hur många gånger ska jag som vårdnadshavare behöva tala om för kommunen var mitt barn bor och vilken skola hon ska gå i? Och om kommunen redan vet det, varför är det då jag som ska komma på att det är dags att ansöka om skolskjuts?</em>
+          </p>
+          <p>
+            Ja, nu är jag där igen. Skolskjuts.
+          </p>
+          <p>
+            Jag skrev om proaktiv och prediktiv ärendehantering första gången 2021 och gjorde i september <a href="../proaktiv-arendehantering/">ett återbesök i ämnet</a>. Skolskjuts fick då illustrera hur vi skulle kunna vända på en kommunal process. Den här gången tänkte jag att det kunde vara lite roligare att faktiskt få prova.
+          </p>
+          <p>
+            Jag har därför tagit mig friheten att bilda en alldeles egen kommun som heter Mittköping (jag har lånat namnet av Kenneth, om ni som är med i GSIM undrar). En av de stora fördelarna med att bilda en egen kommun är att man får bestämma precis hur den ska fungera, och det har jag naturligtvis utnyttjat. 🙂
+          </p>
+          <p>
+            <strong><a href="../../tjanster/mina-sidor/">Prova Mina sidor i Mittköping</a></strong>
+          </p>
+          <figure class="article-figure">
+            <img src="../../images/min-kommun-mittkoping.png" alt="Skärmbild av startsidan för Mina sidor i den påhittade kommunen Mittköping, med rubriken Kommunen tar första steget över en tecknad stad med kyrka, bro och vatten. Under frågan Vems vardag vill du prova? finns fyra kort: Barnfamilj – möt Sofia, Pensionär – möt Ingrid, Företagare – möt Amir och Nyinflyttad – möt Noor." width="1412" height="842">
+            <figcaption>Startsidan i Mittköping, där du väljer vems vardag du vill prova.</figcaption>
+          </figure>
+          <p>
+            Välj gärna barnfamiljen och bekanta dig med Sofia och hennes dotter Elsa. Alla personer och platser är påhittade. AI-dialogen och det som agenterna gör är simulerat, och du kan alltså lugnt boka skolskjuts utan att det dyker upp en buss utanför huset på måndag.
+          </p>
+
+          <h2>Vem ställer egentligen frågan?</h2>
+          <p>
+            När Sofia loggar in möts hon av en digital assistent.
+          </p>
+          <blockquote>
+            <p>Jag har räknat på Elsas skolväg. Hon kan få skolskjuts till Månvikens skola i höst. Vill du att jag bokar en plats åt henne?</p>
+          </blockquote>
+          <p>
+            Sofia får ett förslag med hållplats, tider och resdagar. Hon kan se hur kommunen har räknat, ändra vilka dagar Elsa behöver åka eller be en handläggare titta på underlaget om något är fel.
+          </p>
+          <p>
+            Jag skulle tro att ganska många, om de fick uppdraget att använda AI för att förbättra en kommuns Mina sidor, skulle börja med att bygga en AI-assistent som kan svara på frågan ”Hur ansöker jag om skolskjuts?”. Det skulle säkert vara till hjälp för en hel del vårdnadshavare, men problemet är att vi tar för givet att det över huvud taget ska finnas en ansökan. Det är ett ganska intressant antagande att göra redan innan vi börjat fundera på hur vi ska lösa uppgiften. Om vi istället tänker lite annorlunda, och utnyttjar teknikens möjligheter, kan vi göra en förflyttning mot en annan typ av service - en service med medborgaren, och inte ärendet, i centrum.
+          </p>
+
+          <h2>Den principiella förflyttningen</h2>
+          <div class="table-wrap" role="region" aria-label="Tabell: Traditionella Mina sidor jämfört med proaktiva Mina sidor" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Traditionella Mina sidor</th><th scope="col">Proaktiva Mina sidor</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Invånaren söker information</td><td>Kommunen identifierar behov</td></tr>
+                <tr><td>Invånaren hittar en e-tjänst</td><td>Assistenten förbereder en lösning</td></tr>
+                <tr><td>Invånaren fyller i en ansökan</td><td>Invånaren bekräftar ett erbjudande</td></tr>
+                <tr><td>Invånaren bevakar sitt ärende</td><td>Agenten bevakar och agerar</td></tr>
+                <tr><td>Invånaren samordnar flera verksamheter</td><td>Agenter samordnar verksamheterna</td></tr>
+                <tr><td>Invånaren hanterar avvikelser</td><td>Assistenten föreslår eller genomför åtgärder</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Den sista raden är nog den jag tycker är mest intressant. För vad händer om bussen inte kommer?
+          </p>
+
+          <h2>Ställ in bussen!</h2>
+          <p>
+            Om du har demonstrationen öppen, boka skolskjutsen åt Elsa. Gå sedan in under <strong>Automatik</strong>, aktivera <strong>Ordna ersättningsresa</strong> och välj <strong>Simulera en händelse</strong>. Ställ in skolbussen.
+          </p>
+          <p>
+            Sofia har nu gett assistenten i uppdrag att boka en godkänd ersättningsbuss om den går från samma hållplats inom 15 minuter. Hon vill också få besked direkt. I Mittköping finns en ersättningsbuss som går 07.45 i stället för 07.35. Elsa hinner till skolan. Platsen bokas, Sofia får besked och skolan får den nya ankomsttiden.
+          </p>
+          <p>
+            Välj gärna <strong>Börja om</strong> och gör samma sak en gång till, men låt automatiken vara avstängd. Nu får Sofia ta ställning till förslaget. Fundera sedan på vad som skulle ha hänt om den enda tillgängliga bussen hade gått 07.50, men från en hållplats på andra sidan en hårt trafikerad väg. Femton minuter. Det tidsmässiga villkoret är uppfyllt. Sofia har däremot aldrig sagt att det är OK att Elsa ska gå över den vägen. Det är ungefär här jag skulle vilja att diskussionen om AI-agenter i offentlig sektor började. Vad har vi gett agenten i uppdrag att göra? Hur säkerställer vi att den håller sig till det? Och vem i kommunen har ansvaret för att Elsa kommer till skolan när agenten har gjort precis som den ska och därför avstått från att boka?
+          </p>
+
+          <h2>Prova gärna att vara någon annan också</h2>
+          <p>
+            <strong>Ingrid</strong> har två ljudböcker som snart ska lämnas tillbaka. Den ena står det kö på. Assistenten lånar om den andra och påminner Ingrid om vilken bok hon behöver lämna till biblioteksbilen.
+          </p>
+          <p>
+            <strong>Amir</strong> driver ett kafé på Glimtorget. Kommunen skickar en faktura på 2 900 kronor för en torghyra som enligt avtalet är 2 400 kronor. Assistenten upptäcker avvikelsen och förbereder en fråga åt Amir. Just det exemplet stör mig lite. Varför i hela friden ska Amir behöva fråga kommunen varför kommunen fakturerat honom 500 kronor för mycket? Om vi kan göra den kontrollen på Amirs Mina sidor borde vi rimligen kunna göra den innan vi skickar fakturan. Det kan ju till och med vara så att beloppet är korrekt, och i så fall kan vi passa på att förklara tillägget. Där hittade jag alltså en process i min egen nybildade kommun som jag redan skulle vilja göra om (eller, för att vara mer precis, be min AI-assistent göra om och göra rätt).
+          </p>
+          <p>
+            <strong>Noor</strong> har precis flyttat till Mittköping. Prova att ställa in återbruksbilen och se vad som händer om Noor på förhand tillåtit en ombokning. Samma entré, ingen extra kostnad och en eftermiddag inom sju dagar. Ganska mycket av det vi till vardags kallar ”det ordnar jag” visar sig gå att beskriva rätt konkret när man väl börjar fundera på saken.
+          </p>
+
+          <h2>Vad har detta med min forskning att göra?</h2>
+          <p>
+            I <a href="https://hdl.handle.net/2077/90120" rel="noopener noreferrer">min avhandling om socio-teknisk skuld</a> har jag bland annat studerat hur kommunernas sätt att organisera, styra och anskaffa IT bidrar till att skapa och vidmakthålla ett digitalt arv som gör det svårt att utveckla sammanhållna tjänster för invånare och företagare.
+          </p>
+          <p>
+            Låt oss gå tillbaka till den inställda skolbussen. Anta att trafikentreprenören har fullgjort sitt uppdrag när en inställd tur är registrerad. Skolskjutshandläggaren har ett system där det framgår vilka elever som beviljats skolskjuts. Skolan har ett tredje där läraren registrerar frånvaro. Alla tre kan mycket väl ha utmärkta digitala stöd för sina respektive arbetsuppgifter. Vem har då fått i uppdrag att koppla ihop den inställda turen med just Elsa och se till att hon kommer till skolan? Risken är väl att det blev Sofia...
+          </p>
+          <p>
+            <strong>Vi har i så fall lyckats digitalisera alla inblandade verksamheter och samtidigt behållit vårdnadshavaren som integrationslösning.</strong>
+          </p>
+          <p>
+            Det är ett exempel på hur den sociala och den tekniska delen av skulden förstärker varandra. Ansvarsfördelningen avspeglas i kraven vi ställer när vi upphandlar våra system. När vi sedan vill förändra ansvarsfördelningen upptäcker vi att den gamla finns kvar i systemens informationsmodeller, behörigheter och avtal.
+          </p>
+          <p>
+            Mittköping är mitt sätt att illustrera vad vi skulle kunna göra åt det. Hur väl det fungerar i praktiken får vi ta reda på tillsammans med dem som ska använda och ansvara för tjänsterna.
+          </p>
+
+          <h2>Hur mycket av det här går att börja bygga i dag?</h2>
+          <p>
+            Det allra mesta skulle jag vilja påstå. I <a href="https://github.com/Sundsvallskommun" rel="noopener noreferrer">Sundsvalls kommuns öppna källkod</a> finns exempelvis redan <a href="https://github.com/Sundsvallskommun/api-service-citizen-changes" rel="noopener noreferrer">CitizenChanges</a>, som bland annat kontrollerar om elever med skolskjuts har flyttat. Där finns även tjänster för <a href="https://github.com/Sundsvallskommun/api-service-business-rules" rel="noopener noreferrer">verksamhetsregler</a>, <a href="https://github.com/Sundsvallskommun/api-service-operaton" rel="noopener noreferrer">processhantering</a> och <a href="https://github.com/Sundsvallskommun/api-service-messaging" rel="noopener noreferrer">meddelanden</a>, med mycket mera.
+          </p>
+          <p>
+            Det är en intressant skillnad mellan att utgå från de elever som redan har en ansökan och att utgå från alla elever som har fått en skolplacering. I det senare fallet har vi en möjlighet att också nå den familj som aldrig skulle ha kommit på tanken att ansöka. Men för att få ihop hela exemplet behöver vi också lägga till ytterligare funktionalitet, bland annat kunna koppla en elev till en viss tur, få besked när turen ställs in och kunna boka en ledig plats på en annan. Vi behöver också kunna kontrollera vem som får göra vad, på vems uppdrag och hur länge.
+          </p>
+          <p>
+            I ett tidigare inlägg skrev jag om <a href="../api-mcp-strategi/">API- och MCP-strategier för offentlig sektor</a>. I Mittköping skulle vi via MCP kunna ge en agent tillgång till avgränsade verktyg för att exempelvis söka fram en ersättningsresa. Och när en plats ska bokas måste bokningstjänsten själv kontrollera att uppdraget faktiskt medger just den resan.
+          </p>
+          <p>
+            Här finns också en direkt koppling till <a href="../radighet/">rådighet</a>. Kan kommunen ändra villkoren, byta trafikentreprenör och i efterhand visa Sofia varför en viss resa bokades? Kan Sofia lika enkelt ta tillbaka sitt uppdrag som hon gav det?
+          </p>
+
+          <h2>Och så var det de där 80 procenten …</h2>
+          <p>
+            Jag brukar använda <a href="../20-80/">20/80-tumregeln</a> när jag pratar om digital transformation. 20 procent möjliggörande digital infrastruktur och 80 procent förändrade arbetssätt, styrning och kultur. Proportionerna är som bekant en tumregel. Att få en AI-assistent att formulera frågan till Sofia hör till de 20 procenten. Att komma överens om vem som klockan 07.15 en måndagsmorgon ska agera när det saknas en ersättningsbuss hör till de övriga 80.
+          </p>
+          <p>
+            I höstens <a href="../digitalt-arv-formaga/">webbinarieserie för Adda</a> landade vi i frågan om vad vi faktiskt kan göra på måndag för att börja jobba med de 80 procenten. Här kommer ett till förslag. Plocka fram en av kommunens mest använda e-tjänster och gå igenom den, fråga för fråga.
+          </p>
+          <ul>
+            <li>Vilka uppgifter har vi redan och vilka får vi använda för det här ändamålet?</li>
+            <li>När vet vi första gången att behovet kan ha uppstått?</li>
+            <li>Vad behöver invånaren själv ta ställning till?</li>
+            <li>Vem tar hand om det som återstår när det inte går som vi tänkt oss?</li>
+          </ul>
+          <p>
+            Och innan ni bestämmer er för att bygga om e-tjänsten, fundera på om den fortfarande faktiskt behövs!
+          </p>
+          <p>
+            Jag har tidigare skrivit om <a href="../digital-skonmalning/">digital skönmålning</a>. Det vore väl ett ganska bra exempel på sådan om jag nu visade upp Mittköping och påstod att jag effektiviserat den kommunala verksamheten. Men jag har än så länge bara bett en AI bygga en demonstration. Inte en enda unge har kommit till skolan med hjälp av den. Den dag vi provar på riktigt skulle jag gärna vilja veta hur många vårdnadshavare som slapp ansöka, vilka familjer vi missade och hur många gånger en förälder ändå fick ringa runt för att ordna en resa. Och framför allt om Elsa kom till skolan.
+          </p>
+          <p>
+            <strong><a href="../../tjanster/mina-sidor/">Besök Mittköping och prova själv</a></strong>
+          </p>
+
+          <a class="back-link" href="../">← Tillbaka till bloggen</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Externa profiler">
+        <ul class="social-links">
+          <li><a href="https://www.linkedin.com/in/per-persson-48aa0059" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=2Fz8UZoAAAAJ&amp;hl=sv" rel="noopener noreferrer" target="_blank">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0006-0369-8311" rel="noopener noreferrer" target="_blank">ORCID</a></li>
+          <li><a href="https://github.com/pellep99" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+          <li><a href="https://matrix.to/#/@phd-persson:matrix.org" rel="noopener noreferrer" target="_blank">Matrix</a></li>
+        </ul>
+      </nav>
+      <p>&copy; Per Persson. Alla rättigheter förbehållna.</p>
+    </div>
+  </footer>
+</body>
+</html>
